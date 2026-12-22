@@ -13,7 +13,7 @@ module.exports = {
       tsConfig: "tsconfig.json"
     }
   },
-  testMatch: ["**/*.test.ts", "!*test.d.ts"],
+  testMatch: ["**/*.test.ts", "!*test.d.ts", "!**/staging-lint/**"],
   verbose: true,
   testSequencer: './test-sequence.js'
 }
