@@ -4,7 +4,7 @@
 
 ### Major changes
 
-- Update vulnerable dependencies and require Node.js >=20.17.0.
+- Update vulnerable dependencies and require Node.js >=22.0.0.
 
 ## 2.2.7
 

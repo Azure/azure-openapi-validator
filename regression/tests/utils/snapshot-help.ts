@@ -1,6 +1,5 @@
-import { writeFileSync } from "fs"
+import { existsSync, readdirSync, writeFileSync } from "fs"
 import { join } from "path"
-import { glob } from "glob"
 import _ from "lodash"
 
 export const allIssues: any[] = []
@@ -39,9 +38,13 @@ export function snapshotGroupByCode(version: "v2" | "v3") {
 const baseFolder = `tests/__linting_result__`
 
 export function getLintResult(version: "v2" | "v3") {
-  const resultFolder = join(baseFolder, version, "*.json")
-  const resultFiles = glob.sync(resultFolder)
-  return resultFiles
+  const resultFolder = join(baseFolder, version)
+  if (!existsSync(resultFolder)) {
+    return []
+  }
+  return readdirSync(resultFolder)
+    .filter((fileName) => fileName.endsWith(".json"))
+    .map((fileName) => join(resultFolder, fileName))
 }
 
 export function writeLintingResult(issues: any, ruleName: string, version: "v2" | "v3" | "diff") {
