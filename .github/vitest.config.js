@@ -1,21 +1,12 @@
 // Copied from https://github.com/Azure/azure-rest-api-specs/blob/main/.github/vitest.config.js
 
-import { configDefaults, defineConfig } from "vitest/config";
+import { defineConfig } from "vitest/config";
 
 export default defineConfig({
-  esbuild: {
-    // Ignore tsconfig.json, since it's only used for type checking, and causes
-    // a warning if vitest tries to load it
-
-    // @ts-expect-error: 'tsConfig' does not exist in type 'ESBuildOptions'
-    tsConfig: false,
-  },
-
   test: {
     coverage: {
+      include: ["**/src/**/*.js"],
       exclude: [
-        ...(configDefaults.coverage.exclude ?? []),
-
         // Not worth testing CLI code
         "**/cmd/**",
 
