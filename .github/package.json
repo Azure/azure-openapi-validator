@@ -8,20 +8,20 @@
     "autorest": "3.7.2"
   },
   "devDependencies": {
-    "@actions/github-script": "github:actions/github-script",
+    "@actions/github-script": "github:actions/github-script#3a2844b7e9c422d3c10d287c895573f7108da1b3",
     "@eslint/js": "^9.22.0",
     "@tsconfig/node20": "^20.1.4",
     "@types/node": "^20.0.0",
-    "@vitest/coverage-v8": "^3.2.4",
+    "@vitest/coverage-v8": "^4.1.12",
     "cross-env": "^10.1.0",
     "eslint": "^9.22.0",
     "globals": "^16.0.0",
     "prettier": "~3.6.2",
     "prettier-plugin-organize-imports": "^4.2.0",
-    "semver": "^7.7.1",
+    "semver": "^7.8.6",
     "typescript": "~5.9.2",
-    "typescript-eslint": "^8.45.0",
-    "vitest": "^3.2.4"
+    "typescript-eslint": "^8.73.0",
+    "vitest": "^4.1.12"
   },
   "scripts": {
     "lint": "npm run lint:eslint && npm run lint:tsc",
