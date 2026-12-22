@@ -51,13 +51,14 @@ jobs:
             specification/resource
             specification/storage
 
-      - name: Install Rush & dependencies
-        run: |
-          node common/scripts/install-run-rush.js install
+      - name: Install pnpm
+        run: npm install -g "pnpm@$(node -p "require('./package.json').packageManager.split('@')[1]")"
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
 
       - name: Build validator and staging lint runner
-        run: |
-          node common/scripts/install-run-rush.js build -t @microsoft.azure/openapi-validator -t openapi-validator-regression
+        run: pnpm --filter=@microsoft.azure/openapi-validator... --filter=openapi-validator-regression... build
 
       - name: Extract rules and run AutoRest validation
         uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0

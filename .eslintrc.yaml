@@ -20,7 +20,7 @@ parserOptions:
   #
   #  project: "./tsconfig-base.json"
   #
-  # This will break 'rush lint', though, for reasons listed above.
+  # This will break 'pnpm lint', though, for reasons listed above.
   project: "./tsconfig.json"
   sourceType: "module"
 
@@ -72,7 +72,7 @@ rules:
   "require-atomic-updates": off
 
   # Prettier config https://github.com/prettier/eslint-plugin-prettier#recommended-configuration
-  prettier/prettier: off # Don't run prettier in eslint we have rush check-format for that.
+  prettier/prettier: off # Don't run prettier in eslint.
   arrow-body-style: off
   prefer-arrow-callback: off
 

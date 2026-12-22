@@ -23,13 +23,13 @@ extends:
             steps:
               - template: /azure-pipelines/common-build.yml
 
-              - script: 'node common/scripts/install-run-rush.js lint'
-                displayName: 'rush lint'
+              - script: 'pnpm lint'
+                displayName: 'pnpm lint'
 
-              - script: 'node common/scripts/install-run-rush.js test'
-                displayName: 'rush test'
+              - script: 'pnpm test'
+                displayName: 'pnpm test'
                 env:
                   autorest_registry: 'https://pkgs.dev.azure.com/azure-sdk/public/_packaging/azure-sdk-for-js/npm/registry/'
 
-              - script: 'node common/scripts/install-run-rush.js regen-ruleindex'
-                displayName: 'rush regen-ruleindex'
+              - script: 'pnpm regen-ruleindex'
+                displayName: 'pnpm regen-ruleindex'

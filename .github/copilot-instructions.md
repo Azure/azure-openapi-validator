@@ -6,7 +6,7 @@ This is `azure-openapi-validator` (aka `LintDiff`), a linter for Azure OpenAPI s
 
 ## Architecture
 
-This is a monorepo managed by Rush.js with the following main packages:
+This is a pnpm workspace monorepo with the following main packages:
 
 - `packages/azure-openapi-validator/core` - Core functionality (`@microsoft.azure/openapi-validator-core`)
 - `packages/azure-openapi-validator/autorest` - AutoRest extension (`@microsoft.azure/openapi-validator`)
@@ -18,45 +18,44 @@ This is a monorepo managed by Rush.js with the following main packages:
 ## Build and Test Commands
 
 ### Prerequisites
-- Node.js >= 20.17.0 for building with Rush (individual packages may support earlier versions)
-- Rush.js (`npm install -g @microsoft/rush`)
+- Node.js >= 20.17.0 for building the repository (individual packages may support earlier versions)
+- pnpm at the version pinned in the root `package.json` `packageManager` field (`npm install -g pnpm@<version>`)
 
 ### Essential Commands
 
 **Build:**
 ```bash
-rush update    # Install dependencies
-rush build     # Build all projects
+pnpm install   # Install dependencies
+pnpm build     # Build all projects
 ```
 
 **Test:**
 ```bash
-rush test                                                    # Run all tests
+pnpm test                                                    # Run all tests
 npx jest --config packages/rulesets/jest.native.config.js  # Native tests only (in packages/rulesets)
 npx jest --config packages/rulesets/jest.config.js         # Spectral tests only (in packages/rulesets)
 ```
 
 **Lint:**
 ```bash
-rush lint      # Run linter on all projects
-rush lint:fix  # Auto-fix linting issues
+pnpm lint      # Run linter on all projects
+pnpm lint:fix  # Auto-fix linting issues
 ```
 
 **Other:**
 ```bash
-rush prep              # Complete pre-PR workflow: update, build, lint, test, regen-ruleindex, change
-rush regen-ruleindex   # Regenerate docs/rules.md after rule changes
-rush change            # Generate Rush changelog entries
-rush regression-test   # Run regression tests
+pnpm regen-ruleindex   # Regenerate docs/rules.md after rule changes
+pnpm regression-test   # Run regression tests
+pnpm run pack:all      # Pack the publishable packages
 ```
 
 ## Development Workflow
 
 ### Before Submitting a PR
 1. Ensure branch is based on up-to-date `main`
-2. Run `rush prep` - this will execute all necessary checks
-3. If adding/modifying rules, run `rush regen-ruleindex` to update `docs/rules.md`
-4. Run `rush change` and follow prompts to generate changelog entries
+2. Run `pnpm install`, `pnpm build`, `pnpm lint` and `pnpm test`
+3. If adding/modifying rules, run `pnpm regen-ruleindex` to update `docs/rules.md`
+4. Add changelog entries under `## Unreleased` in the `CHANGELOG.md` of each changed package
 5. For significant changes, manually update `changelog.md`
 
 ### Adding New Linter Rules
@@ -79,7 +78,7 @@ rush regression-test   # Run regression tests
 - **Prettier** configured as auto-formatter
   - No semicolons (`semi: false`)
   - Print width: 140 characters
-- **ESLint** enforced - all projects must pass `rush lint` with `--max-warnings=0`
+- **ESLint** enforced - all projects must pass `pnpm lint` with `--max-warnings=0`
 - Use existing libraries when possible
 - Prefer clear, descriptive variable names
 
@@ -129,7 +128,7 @@ The `stagingOnly: true` property in Spectral rules still exists but the deployme
 
 ### Regenerating Rules Documentation
 ```bash
-rush regen-ruleindex
+pnpm regen-ruleindex
 ```
 This updates `docs/rules.md` with the current rules index.
 
@@ -138,9 +137,9 @@ Follow instructions in CONTRIBUTING.md under "How to locally reproduce a LintDif
 
 ## Important Files
 
-- `rush.json` - Monorepo configuration
-- `common/config/rush/command-line.json` - Custom Rush commands
-- `docs/rules.md` - Generated index of all rules (regenerate with `rush regen-ruleindex`)
+- `pnpm-workspace.yaml` - Workspace projects and pnpm settings (overrides, supply-chain policy)
+- `package.json` - Root scripts and pinned pnpm version
+- `docs/rules.md` - Generated index of all rules (regenerate with `pnpm regen-ruleindex`)
 - `CONTRIBUTING.md` - Detailed contribution guidelines (41KB+)
 - `changelog.md` - Project changelog
 
@@ -154,9 +153,9 @@ All rules should have documentation in `docs/` directory. When adding a new rule
 
 ## Dependencies
 
-- Rush.js uses the pnpm version pinned in `rush.json`
+- pnpm version is pinned in the root `package.json` `packageManager` field
 - Strict peer dependencies enabled
-- Node.js >= 20.17.0 supported by Rush (individual packages may support earlier versions)
+- Node.js >= 20.17.0 required for the repository (individual packages may support earlier versions)
 
 ## Deployment
 

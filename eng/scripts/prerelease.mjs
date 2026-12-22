@@ -3,15 +3,16 @@ import { execSync } from "child_process";
 import { readFile, writeFile } from "fs/promises";
 import { join } from "path";
 
-async function getPackages(workspaceRoot) {
-    const rushJson = await readJsonFile(join(workspaceRoot, "rush.json"));
+function getPackages(workspaceRoot) {
+    const projects = JSON.parse(execSync("pnpm ls -r --depth -1 --json", { cwd: workspaceRoot }).toString());
     const paths = {};
-    for (const project of rushJson.projects) {
-        const packagePath = join(workspaceRoot, project.projectFolder);
-        const pkg = await readJsonFile(join(packagePath, "package.json"));
-        paths[project.packageName] = {
-            path: packagePath,
-            version: pkg.version,
+    for (const project of projects) {
+        if (project.private) {
+            continue;
+        }
+        paths[project.name] = {
+            path: project.path,
+            version: project.version,
         };
     }
     return paths;
@@ -50,16 +51,12 @@ async function appendPrereleaseSemverSuffix(packages) {
     for (const [packageName, packageInfo] of Object.entries(packages)) {
         const packageJsonPath = join(packageInfo.path, "package.json");
         const packageJsonContent = await readJsonFile(packageJsonPath);
-        // As of [1] we no longer require running `rush change`.
-        // As a side-effect of this, there is no concept of `changeCount` anymore.
+        // As of [1] we no longer track change files, so there is no concept of `changeCount`.
         // To work around the fact we don't know the change count, we append a timestamp to the version.
         // This is temporary solution until the work item [2] is completed.
         // Note that if we would not append anything to packageInfo.version, we would end up
         // inadvertently pushing prerelease bits to production packages as soon as LintDiff PR is merged.
         // Details on that in [2].
-        //
-        // The "-beta." infix is here to simulate the behavior of `rush publish --apply --partial-prerelease --prerelease-name="beta"`
-        // called upstream in this script. It does no-op when changeCount is zero, hence we mimic that behavior here.
         //
         // [1] https://github.com/Azure/azure-openapi-validator/pull/659
         // [2] https://github.com/Azure/azure-sdk-tools/issues/7619        
@@ -100,21 +97,10 @@ function getIsoLikeTimestamp() {
 
 export async function bumpVersionsForPrerelease(workspaceRoots) {
     let packages = {};
-    const prerelease_type = process.env.PRERELEASE_TYPE || 'beta'
     for (const workspaceRoot of workspaceRoots) {
-        packages = { ...packages, ...(await getPackages(workspaceRoot)) };
+        packages = { ...packages, ...getPackages(workspaceRoot) };
     }
     console.log("Packages", packages);
-    // Bumping with rush publish so rush computes from the changes what will be the next non prerelease version.
-    console.log("Bumping versions with rush publish");
-    for (const workspaceRoot of workspaceRoots) {
-        // https://rushjs.io/pages/commands/rush_publish/
-        const stdout = execSync(`npx @microsoft/rush publish --apply --partial-prerelease --prerelease-name="${prerelease_type}"`, {
-            cwd: workspaceRoot,
-        });
-        console.log(`npx @microsoft/rush publish --apply --partial-prerelease --prerelease-name="${prerelease_type} ` +
-            `cwd: "${workspaceRoot}" stdout: "${stdout.toString()}"`)
-    }
     await appendPrereleaseSemverSuffix(packages);
     updateOpenapiValidatorPck()
 }

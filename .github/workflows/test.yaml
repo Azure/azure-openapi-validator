@@ -32,28 +32,31 @@ jobs:
         shell: bash
         run: echo "npm_config_before=$(node -p 'new Date(Date.now() - 7 * 86400000).toISOString()')" >> "$GITHUB_ENV"
 
-      - name: rush install
-        run: node common/scripts/install-run-rush.js install
+      - name: Install pnpm
+        shell: bash
+        run: npm install -g "pnpm@$(node -p "require('./package.json').packageManager.split('@')[1]")"
 
-      - name: rush build
-        run: node common/scripts/install-run-rush.js build --verbose
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
 
-      - name: rush lint
-        run: node common/scripts/install-run-rush.js lint
+      - name: Build
+        run: pnpm build
 
-      - name: rush test
-        run: node common/scripts/install-run-rush.js test
+      - name: Lint
+        run: pnpm lint
+
+      - name: Test
+        run: pnpm test
 
       - name: Test staging lint runner
-        run: npm run test:staging-lint
-        working-directory: regression
+        run: pnpm --filter=openapi-validator-regression test:staging-lint
 
-      - name: rush regen-ruleindex
-        run: node common/scripts/install-run-rush.js regen-ruleindex
+      - name: Regenerate rule index
+        run: pnpm regen-ruleindex
 
-      - name: rush pack
+      - name: Pack
         if: contains(matrix.os, 'ubuntu')
-        run: node common/scripts/install-run-rush.js pack
+        run: pnpm run pack:all
 
       - name: Upload npm packages
         if: contains(matrix.os, 'ubuntu')

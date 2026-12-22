@@ -22,7 +22,7 @@ jobs:
       displayName: Init submodule
       condition: always()
 
-    - script: 'node common/scripts/install-run-rush.js regression-test'
+    - script: 'pnpm regression-test'
       displayName: 'regression test'
 
     # this command will return non zero if git repo has changes ie if the snapshots have been updated

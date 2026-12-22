@@ -21,8 +21,8 @@ extends:
         steps:
           - template: common-build.yml
 
-          - script: 'node common/scripts/install-run-rush.js pack'
-            displayName: 'rush pack'
+          - script: 'pnpm run pack:all'
+            displayName: 'pnpm pack'
 
           - task: CopyFiles@2
             displayName: 'Copy Files to: dist'
