@@ -434,8 +434,8 @@ importers:
         specifier: ^4.3.2
         version: 4.3.2
       nimma:
-        specifier: 0.2.3
-        version: 0.2.3
+        specifier: 0.7.2
+        version: 0.7.2
       prettier:
         specifier: 3.9.10
         version: 3.9.10
@@ -2472,6 +2472,10 @@ packages:
   nimma@0.2.3:
     resolution: {integrity: sha512-1ZOI8J+1PKKGceo/5CT5GfQOG6H8I2BencSK06YarZ2wXwH37BSSUWldqJmMJYA5JfqDqffxDXynt6f11AyKcA==}
     engines: {node: ^12.20 || >=14.13}
+
+  nimma@0.7.2:
+    resolution: {integrity: sha512-C8fBUhKxqMh/XosH4I+N/+RRYCeetffu12INdRKwuMq9TKV8uIYyzjgZS7B5cPxtU0KDFihaByW56e+aw2eVPw==}
+    engines: {node: '>=18'}
 
   node-exports-info@1.6.2:
     resolution: {integrity: sha512-kXs9Go0cah0qHVV2v389IXQLdLCeE1xfFtjOAF+iobu0OIoG1pje8At2vMHyaPMiPMnG/LWP50twML21eMcAag==}
@@ -5797,6 +5801,10 @@ snapshots:
     optionalDependencies:
       jsonpath-plus: 10.4.0
       lodash.topath: 4.5.2
+
+  nimma@0.7.2:
+    dependencies:
+      astring: 1.9.0
 
   node-exports-info@1.6.2:
     dependencies:
