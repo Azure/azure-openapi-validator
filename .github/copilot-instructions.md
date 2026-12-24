@@ -18,7 +18,7 @@ This is a pnpm workspace monorepo with the following main packages:
 ## Build and Test Commands
 
 ### Prerequisites
-- Node.js >= 20.17.0 for building the repository (individual packages may support earlier versions)
+- Node.js >= 22.0.0 for building the repository and running the packages
 - pnpm at the version pinned in the root `package.json` `packageManager` field (`npm install -g pnpm@<version>`)
 
 ### Essential Commands
@@ -155,7 +155,7 @@ All rules should have documentation in `docs/` directory. When adding a new rule
 
 - pnpm version is pinned in the root `package.json` `packageManager` field
 - Strict peer dependencies enabled
-- Node.js >= 20.17.0 required for the repository (individual packages may support earlier versions)
+- Node.js >= 22.0.0 required for the repository and published packages
 
 ## Deployment
 

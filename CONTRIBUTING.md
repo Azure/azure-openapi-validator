@@ -60,7 +60,7 @@ For more information see the [Code of Conduct FAQ](https://opensource.microsoft.
 
 1. Install [nvm] ([nvm for Windows]), a tool to manage `Node.js` versions.
 2. Restart your terminal so that `nvm` command is recognized.
-3. Using `nvm`, install `Node.js` version `LTS`. This is the version used by the [PR CI pipeline] to build `LintDiff`.
+3. Using `nvm`, install `Node.js` version `LTS` (`Node.js` 22 or later is required). This is the version used by the [PR CI pipeline] to build `LintDiff`.
    - Linux: `nvm install --lts`
    - Windows: `nvm install lts`
    - `node --version`, to confirm.
@@ -707,7 +707,7 @@ pnpm regen-ruleindex
 
 ## Dependencies
 
-The Spectral ruleset requires Node version 14 or later.
+The Spectral ruleset requires Node version 22 or later.
 
 ## Install Spectral
 

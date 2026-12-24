@@ -27,6 +27,9 @@
     "url": "https://github.com/Azure/azure-openapi-validator/issues"
   },
   "homepage": "https://github.com/Azure/azure-openapi-validator/blob/main/README.md",
+  "engines": {
+    "node": ">=22.0.0"
+  },
   "dependencies": {
     "@azure-tools/uri": "^3.1.1",
     "dependency-graph": "^1.0.0",

@@ -19,7 +19,7 @@
     "lint": "eslint ./src --ext .ts --max-warnings=0"
   },
   "engines": {
-    "node": ">=20.17.0"
+    "node": ">=22.0.0"
   },
   "repository": {
     "type": "git",

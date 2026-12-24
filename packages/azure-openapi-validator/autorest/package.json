@@ -22,7 +22,7 @@
     "validator"
   ],
   "engines": {
-    "node": "^18.18.0 || >=20.17.0"
+    "node": ">=22.0.0"
   },
   "author": "Microsoft Corporation",
   "license": "MIT",

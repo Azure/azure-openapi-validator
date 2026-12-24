@@ -4,16 +4,14 @@
   "description": "regression for repo",
   "readme": "https://github.com/Azure/azure-openapi-validator/readme.md",
   "engines": {
-    "node": ">=20.17.0"
+    "node": ">=22.0.0"
   },
   "dependencies": {
     "autorest": "^3.7.1",
-    "glob": "^10.5.0",
     "jsonpath": "^1.3.0",
     "lodash": "^4.18.1"
   },
   "devDependencies": {
-    "@types/glob": "^8.1.0",
     "@types/jest": "^27.0.6",
     "@types/jsonpath": "0.2.4",
     "@types/lodash": "^4.17.0",
