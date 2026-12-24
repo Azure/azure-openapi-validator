@@ -233,8 +233,8 @@ importers:
         specifier: ^2.3.1
         version: 2.9.1
       vscode-jsonrpc:
-        specifier: ^3.2.0
-        version: 3.6.2
+        specifier: ^10.0.2
+        version: 10.0.2
     devDependencies:
       '@types/jest':
         specifier: ^27.0.6
@@ -3112,9 +3112,9 @@ packages:
   validate-npm-package-license@3.0.4:
     resolution: {integrity: sha512-DpKm2Ui/xN7/HQKCtpZxoRWBhZ9Z0kqtygG8XCgNQ8ZlDnxuQmWhj566j8fN4Cu3/JmbhsDo7fcAJq4s9h27Ew==}
 
-  vscode-jsonrpc@3.6.2:
-    resolution: {integrity: sha512-T24Jb5V48e4VgYliUXMnZ379ItbrXgOimweKaJshD84z+8q7ZOZjJan0MeDe+Ugb+uqERDVV8SBmemaGMSMugA==}
-    engines: {node: '>=4.0.0 || >=6.0.0'}
+  vscode-jsonrpc@10.0.2:
+    resolution: {integrity: sha512-U6K7wa1t8jTZf7eoHJLKSNdHE0oi9r/+/4TSXWPSLQ2FSQVMYLR5TvzQHrYjwW/lLjq0eTm+pi8vWz4jSV7o4w==}
+    engines: {node: '>=14.17.0'}
 
   w3c-hr-time@1.0.2:
     resolution: {integrity: sha512-z8P5DvDNjKDoFIHK7q8r8lackT6l+jo/Ye3HOle7l9nICP9lf1Ci25fy9vHd0JOWewkIFzXIEig3TdKT7JQ5fQ==}
@@ -6470,7 +6470,7 @@ snapshots:
       spdx-correct: 3.2.0
       spdx-expression-parse: 3.0.1
 
-  vscode-jsonrpc@3.6.2: {}
+  vscode-jsonrpc@10.0.2: {}
 
   w3c-hr-time@1.0.2:
     dependencies:
