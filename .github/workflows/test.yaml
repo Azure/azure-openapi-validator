@@ -44,6 +44,10 @@ jobs:
       - name: rush test
         run: node common/scripts/install-run-rush.js test
 
+      - name: Test staging lint runner
+        run: npm run test:staging-lint
+        working-directory: regression
+
       - name: rush regen-ruleindex
         run: node common/scripts/install-run-rush.js regen-ruleindex
 

@@ -108,5 +108,6 @@ the `ALLOWED_RPS` environment variable.
 
 ## Related Components
 
-- `.github/workflows/src/extract-rule-names-and-run-validation.js`: Single consolidated script that parses rule names from PR labels and runs AutoRest with the selected rules over allowed spec files.
-- GitHub Action workflow file: `.github/workflows/staging-lint-checks.yaml` orchestrates checkout, build, and script execution.
+- `regression/tests/staging-lint/run-validation.ts` parses PR labels and runs the AutoRest CLI already installed by Rush for the regression project.
+- `.github/workflows/staging-lint-checks.yaml` builds and runs the staging lint runner.
+- The main Test workflow runs the runner's Jest tests. After `rush install` and `rush build`, run them locally with `npm --prefix regression run test:staging-lint`. No spec repository checkout is needed.

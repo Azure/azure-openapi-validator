@@ -1,6 +1,6 @@
 # Modified copy of https://github.com/Azure/azure-rest-api-specs/blob/main/.github/workflows/github-test.yaml
 
-name: GitHub Actions - Test
+name: Lint Workflows
 
 on:
   push:
@@ -17,17 +17,8 @@ permissions:
   contents: read
 
 jobs:
-  test:
-    strategy:
-      matrix:
-        os: [ubuntu, windows]
-
-    runs-on: ${{ fromJSON('{"ubuntu":"ubuntu-24.04", "windows":"windows-2022"}')[matrix.os] }}
-
-    defaults:
-      run:
-        working-directory: ./.github
-
+  actionlint:
+    runs-on: ubuntu-24.04
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -36,47 +27,10 @@ jobs:
             .github
 
       # Content copied from https://raw.githubusercontent.com/rhysd/actionlint/2ab3a12c7848f6c15faca9a92612ef4261d0e370/.github/actionlint-matcher.json
-      - if: ${{ matrix.os == 'ubuntu'}}
-        name: Add ActionLint Problem Matcher
+      - name: Add ActionLint Problem Matcher
         run: echo "::add-matcher::.github/matchers/actionlint.json"
 
-      - if: ${{ matrix.os == 'ubuntu'}}
-        name: Lint workflows
+      - name: Lint workflows
         uses: docker://rhysd/actionlint:1.7.10
         with:
           args: -color -verbose
-
-      - name: Setup Node.js
-        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
-        with:
-          # actions/github-script@v8 uses Node 24
-          node-version: 24.x
-
-      - name: Install runtime deps
-        run: npm ci --omit dev
-
-      - name: Verify all modules are importable
-        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
-        with:
-          script: |
-            const { join } = await import("path");
-            const { pathToFileURL } = await import("url");
-            const fullPath = join(process.env.GITHUB_WORKSPACE, ".github", "workflows", "src", "github-test.js");
-            const { default: importAllModules } = await import(pathToFileURL(fullPath).href);
-            await importAllModules({ core });
-
-      - name: Install dev deps
-        run: npm ci
-
-      - run: npm run lint
-
-      - run: npm run format:check:ci
-
-      - run: npm run test:ci
-
-      - name: Archive code coverage results
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: code-coverage-report-${{ matrix.os }}
-          path: ./.github/coverage
-          if-no-files-found: ignore

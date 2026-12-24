@@ -3,7 +3,11 @@
   "version": "1.0.0",
   "description": "regression for repo",
   "readme": "https://github.com/Azure/azure-openapi-validator/readme.md",
+  "engines": {
+    "node": ">=20.17.0"
+  },
   "dependencies": {
+    "autorest": "^3.7.1",
     "glob": "^10.5.0",
     "jsonpath": "^1.3.0",
     "lodash": "^4.18.1"
@@ -16,7 +20,6 @@
     "@types/node": "^18.11.9",
     "@typescript-eslint/eslint-plugin": "^7.8.0",
     "@typescript-eslint/parser": "^7.8.0",
-    "autorest": "^3.7.1",
     "jest": "^27.0.6",
     "eslint": "^8.57.0",
     "eslint-plugin-jest": "28.3.0",
@@ -31,6 +34,7 @@
   },
   "scripts": {
     "test": "jest -u --runInBand --max-old-space-size=10192 --ci --config ./jest.config.js ",
+    "test:staging-lint": "jest --ci --runInBand --testMatch \"**/staging-lint/*.test.ts\"",
     "build": "tsc",
     "lint:fix": "eslint ./tests --fix --ext .ts",
     "lint": "eslint ./tests --ext .ts --max-warnings=0"

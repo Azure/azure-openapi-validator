@@ -154,7 +154,7 @@ All rules should have documentation in `docs/` directory. When adding a new rule
 
 ## Dependencies
 
-- Rush.js uses pnpm (v10.34.9) as the underlying package manager (configured in rush.json)
+- Rush.js uses the pnpm version pinned in `rush.json`
 - Strict peer dependencies enabled
 - Node.js >= 20.17.0 supported by Rush (individual packages may support earlier versions)
 
