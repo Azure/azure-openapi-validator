@@ -24,8 +24,8 @@ extends:
           - script: 'node eng/scripts/prerelease.mjs'
             displayName: 'bump dev release version'
           
-          - script: 'node common/scripts/install-run-rush.js pack'
-            displayName: 'rush pack'
+          - script: 'pnpm run pack:all'
+            displayName: 'pnpm pack'
 
           - task: CopyFiles@2
             displayName: 'Copy Files to: dist'

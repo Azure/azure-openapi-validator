@@ -108,6 +108,6 @@ the `ALLOWED_RPS` environment variable.
 
 ## Related Components
 
-- `regression/tests/staging-lint/run-validation.ts` parses PR labels and runs the AutoRest CLI already installed by Rush for the regression project.
+- `regression/tests/staging-lint/run-validation.ts` parses PR labels and runs the AutoRest CLI already installed by pnpm for the regression project.
 - `.github/workflows/staging-lint-checks.yaml` builds and runs the staging lint runner.
-- The main Test workflow runs the runner's Jest tests. After `rush install` and `rush build`, run them locally with `npm --prefix regression run test:staging-lint`. No spec repository checkout is needed.
+- The main Test workflow runs the runner's Jest tests. After `pnpm install` and `pnpm build`, run them locally with `pnpm --filter=openapi-validator-regression test:staging-lint`. No spec repository checkout is needed.

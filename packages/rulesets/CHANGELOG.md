@@ -1,5 +1,11 @@
 # Change Log - @microsoft.azure/openapi-validator-rulesets
 
+## Unreleased
+
+### Major changes
+
+- Update vulnerable dependencies and require Node.js >=20.17.0.
+
 ## 2.2.7
 
 ### Patches

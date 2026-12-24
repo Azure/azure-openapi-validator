@@ -65,8 +65,8 @@ For more information see the [Code of Conduct FAQ](https://opensource.microsoft.
    - Windows: `nvm install lts`
    - `node --version`, to confirm.
 4. Note that installing `Node.js` will also install `npm`.
-5. Install [@Microsoft/Rush](https://rushjs.io/).
-   - `npm install -g @microsoft/rush`
+5. Install [pnpm](https://pnpm.io/) at the version pinned in the `packageManager` field of the root `package.json`.
+   - `npm install -g pnpm@<version>`
 
 [nvm]: https://github.com/nvm-sh/nvm#installing-and-updating
 [nvm for Windows]: https://github.com/coreybutler/nvm-windows
@@ -82,29 +82,26 @@ A lot of the instructions below replicate what the [PR CI pipeline] is doing.
     the origin `main` branch and that your branch is based on your fork `main` branch.
 1. If you want for your changes to be deployed to production LintDiff, not only Staging LintDiff, follow the instructions
   given in [`How to deploy your changes`](#how-to-deploy-your-changes).
-1. Run [`rush prep`](https://github.com/bdefoy/azure-openapi-validator/blob/b70f43e4ef0182daa8445ae641f7f43dac675789/common/config/rush/command-line.json#LL63C16-L63C20).
-It may require some interactivity from you to update changelog. All steps must succeed.
+1. Run the commands listed below. All steps must succeed.
 1. If the change is significant, you might consider manually adding appropriate entry to [`changelog.md`](https://github.com/bdefoy/azure-openapi-validator/blob/main/changelog.md?plain=1).
 1. You are now ready to submit your PR.
 1. After your PR is merged, most likely you will want to read [`How to deploy your changes`](#how-to-deploy-your-changes)
 to verify they got deployed.
 
-The `rush prep` script is going to execute following commands. You can run them one by one instead of `rush prep` to
-have more control over the process and debug any issues.
+The commands to run before submitting a PR:
 
-1. Run `rush update` to ensure all the required modules are installed.
-1. Run `rush build` to regenerate relevant files that need to be checked-in.
+1. Run `pnpm install` to ensure all the required modules are installed.
+1. Run `pnpm build` to regenerate relevant files that need to be checked-in.
     - Sometimes this will result in pending changes that will disappear once you do `git commit`.
     This presumably is caused by line ending differences that get smoothed-over by git upon commit.
-1. Run `rush lint`. It must pass. If it doesn't, you can debug with `rush lint --verbose`.
+1. Run `pnpm lint`. It must pass.
     > **TIP**: this repository has [prettier configured as auto-formatter](https://github.com/Azure/azure-openapi-validator/blob/aa7c987f73d163cb5f2810a5323a61bb869bb4e5/.vscode/settings.json#LL8C17-L8C17).
     Consider taking advantage of it.
-1. Run `rush test` to run the unit tests. They should all pass.
-1. If you changed the ruleset, run `rush regen-ruleindex` to update contents of `docs/rules.md`.
+1. Run `pnpm test` to run the unit tests. They should all pass.
+1. If you changed the ruleset, run `pnpm regen-ruleindex` to update contents of `docs/rules.md`.
    For details, see `How to refresh the index of rules documentation`.
-1. Run `rush change` to generate changelog. You will need to follow the interactive prompts.
-   Ensure to follow the [guidelines for authoring Rush changelogs](https://rushjs.io/pages/best_practices/change_logs/).
-   You can edit the added files later. If you don't add the right entries, the CI build will fail.
+1. Describe your change in the `## Unreleased` section at the top of the `CHANGELOG.md` of each package you changed,
+   under a `### Major changes`, `### Minor changes` or `### Patches` heading.
 
 # How to add and roll out new linter rules
 
@@ -348,7 +345,7 @@ Here is what you need to do, step by step:
 If you want your changes to be deployed to [production pipeline](https://dev.azure.com/azure-sdk/internal/_build?definitionId=1736&_a=summary)
 and hence Production LintDiff, you need to do the following:
 
-- In the PR with your changes, increase the version number of the *changed packages* using [`rush version --bump`](https://rushjs.io/pages/commands/rush_version/).
+- In the PR with your changes, increase the version number of the *changed packages* in their `package.json`.
   - A *package* encompasses a directory in which a **`package.json`** file is located (see the [npm docs on package.json](https://docs.npmjs.com/cli/v10/configuring-npm/package-json)
   for more info). The package version is defined in this file.
   - Only update the version number for the relevant package(s) you want to deploy. For example, if your changes are made
@@ -359,17 +356,10 @@ and hence Production LintDiff, you need to do the following:
     - Example for changes made to files under [`autorest` folder](https://github.com/Azure/azure-openapi-validator/tree/main/packages/azure-openapi-validator/autorest) -
       [here](https://github.com/Azure/azure-openapi-validator/pull/506/files#diff-359645f2d25015199598e139bc9b03c9fec5d5b1a4a0ae1f1e4f7a651675e6bf).
   - **!!! IMPORTANT !!!**: If you are updating [packages/azure-openapi-validator/autorest], see [this section](#synchronize-with-changes-to-openapi-alps-repository).
-  - Rush should automatically determine if the changes call for a [patch or minor](https://semver.org/#summary) version
-  update and modify the relevant files. Note that if you see a change in the major version, this is likely a mistake. **Do
-  not increase the major version.** Only patch or minor, as applicable. If your change justifies major version change,
-  ensure the tool owner reviewed your PR.
-  - Rush will also generate a changelog from the individual change files, deleting the individual files in the process.
-  - Note: `rush version --bump` will update *all* of the changed packages. If you wish only to update one package (e.g.,
-   `@microsoft.azure/openapi-validator-rulesets`), discard all of the changes Rush generated for the other packages.
-   Make sure to **revert the version number(s) for packages you do not intend to update** in `dependencies` and/or `devDependencies`
-   of the **`package.json`** for the package you are updating.
-    - You can use [`git restore`](https://git-scm.com/docs/git-restore) to quickly discard changes. For example,
-    `git restore packages/azure-openapi-validator/autorest/*` would restore all the files in the AutoRest package directory.
+  - Choose a [patch or minor](https://semver.org/#summary) version update based on the `## Unreleased` entries of the
+  package `CHANGELOG.md`. **Do not increase the major version.** Only patch or minor, as applicable. If your change
+  justifies major version change, ensure the tool owner reviewed your PR.
+  - Rename the `## Unreleased` section of the package `CHANGELOG.md` to the new version.
 
 ### Synchronize with changes to `openapi-alps` repository
 
@@ -514,7 +504,7 @@ itself.
 
 Steps:
 
-1. Ensure you meet the [`How to prepare for a PR submission after you made changes locally`](#how-to-prepare-for-a-pr-submission-after-you-made-changes-locally) requirements **up to and including** `rush build`.
+1. Ensure you meet the [`How to prepare for a PR submission after you made changes locally`](#how-to-prepare-for-a-pr-submission-after-you-made-changes-locally) requirements **up to and including** `pnpm build`.
 1. Prepare the `autorest` invocation command as described in `How to locally reproduce a LintDiff failure occurring on a PR`,
 but instead of `--use=@microsoft.azure/openapi-validator@<version-tag>` use `--use=./packages/azure-openapi-validator/autorest`, where `.` denotes path to your local clone of [`azure-openapi-validator` repository](https://github.com/Azure/azure-openapi-validator).
 
@@ -543,14 +533,14 @@ You can look at the relevant build logs, as they output list of running Spectral
 # Installing NPM dependencies
 
 ```bash
-rush update
+pnpm install
 ```
 
 This will install all of the npm dependencies of all projects in the
 repo. Do this whenever you `git pull` or your workspace is freshly
 cleaned/cloned.
 
-Note that `rush update` must be done before building in VS Code or
+Note that `pnpm install` must be done before building in VS Code or
 using the command line.
 
 # How to test
@@ -558,7 +548,7 @@ using the command line.
 To run all tests under the repo
 
 ```bash
-rush test
+pnpm test
 ```
 
 # How to write a new validation rule using typescript
@@ -701,7 +691,7 @@ Follow below steps to add a native rule:
 2. run test
 
    ```bash
-   rush regression-test
+   pnpm regression-test
    ```
 
 # How to refresh the index of rules documentation
@@ -710,7 +700,7 @@ the [doc index](./docs/rules.md) is an index for searching any rule documentatio
 you can run below command to regenerate it after you added or updated some rules in the 'docs'.
 
 ```bash
-rush regen-ruleindex
+pnpm regen-ruleindex
 ```
 
 # How to use the Spectral ruleset

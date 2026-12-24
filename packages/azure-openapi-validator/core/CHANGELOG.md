@@ -1,5 +1,11 @@
 # Change Log - @microsoft.azure/openapi-validator-core
 
+## Unreleased
+
+### Patches
+
+- Update lodash to address security vulnerabilities.
+
 ## 1.0.7
 
 ### Patches
