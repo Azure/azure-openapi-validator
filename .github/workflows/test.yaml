@@ -11,22 +11,16 @@ jobs:
     strategy:
       matrix:
         os: [ubuntu, windows]
-        node-version: [22, 24]
-        exclude:
-          - os: ubuntu
-            node-version: 24
-          - os: windows
-            node-version: 22
 
     runs-on: ${{ fromJSON('{"ubuntu":"ubuntu-24.04", "windows":"windows-2022"}')[matrix.os] }}
 
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      - name: Use Node ${{ matrix.node-version }}.x
+      - name: Use Node 26
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: ${{ matrix.node-version }}.x
+          node-version: 26.x
 
       - name: Apply npm quarantine window
         shell: bash
