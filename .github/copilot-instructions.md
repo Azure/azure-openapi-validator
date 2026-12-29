@@ -19,7 +19,7 @@ This is a pnpm workspace monorepo with the following main packages:
 
 ### Prerequisites
 - Node.js >= 22.0.0 for building the repository and running the packages
-- pnpm at the version pinned in the root `package.json` `packageManager` field (`npm install -g pnpm@<version>`)
+- pnpm at the version pinned in the root `package.json` `packageManager` field (`npm run install-pnpm`, which requires Node.js >= 22.18.0)
 
 ### Essential Commands
 

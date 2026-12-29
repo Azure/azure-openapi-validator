@@ -65,8 +65,8 @@ For more information see the [Code of Conduct FAQ](https://opensource.microsoft.
    - Windows: `nvm install lts`
    - `node --version`, to confirm.
 4. Note that installing `Node.js` will also install `npm`.
-5. Install [pnpm](https://pnpm.io/) at the version pinned in the `packageManager` field of the root `package.json`.
-   - `npm install -g pnpm@<version>`
+5. From the repository root, run `npm run install-pnpm` to install [pnpm](https://pnpm.io/) globally at the version pinned in `package.json`.
+   The installer requires Node.js 22.18.0 or later to run TypeScript directly.
 
 [nvm]: https://github.com/nvm-sh/nvm#installing-and-updating
 [nvm for Windows]: https://github.com/coreybutler/nvm-windows
