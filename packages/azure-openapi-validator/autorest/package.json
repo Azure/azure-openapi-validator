@@ -39,7 +39,7 @@
     "@stoplight/types": "^14.1.1",
     "js-yaml": "^4.3.2",
     "tslib": "^2.3.1",
-    "vscode-jsonrpc": "^3.2.0"
+    "vscode-jsonrpc": "^10.0.2"
   },
   "devDependencies": {
     "@types/js-yaml": "^4.0.9",
