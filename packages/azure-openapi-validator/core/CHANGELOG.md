@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Major changes
+
+- Require Node.js >=22.0.0.
+
 ### Patches
 
 - Update lodash to address security vulnerabilities.

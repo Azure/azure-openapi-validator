@@ -4,7 +4,7 @@
 
 ### Major changes
 
-- Update vulnerable dependencies and require Node.js ^18.18.0 or >=20.17.0.
+- Update vulnerable dependencies and require Node.js >=22.0.0.
 
 ## 2.1.7
 Tue, 30 Jan 2024 18:28:15 GMT
