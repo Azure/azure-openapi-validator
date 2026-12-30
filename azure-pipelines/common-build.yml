@@ -15,7 +15,7 @@ steps:
 
   - template: /eng/common/pipelines/templates/steps/create-authenticated-npmrc.yml
 
-  - script: npm install -g "pnpm@$(node -p "require('./package.json').packageManager.split('@')[1]")"
+  - script: npm run install-pnpm
     displayName: 'Install pnpm'
 
   - script: 'pnpm install --frozen-lockfile'

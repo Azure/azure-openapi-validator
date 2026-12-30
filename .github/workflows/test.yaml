@@ -11,30 +11,23 @@ jobs:
     strategy:
       matrix:
         os: [ubuntu, windows]
-        node-version: [20, 24]
-        exclude:
-          - os: ubuntu
-            node-version: 24
-          - os: windows
-            node-version: 20
 
     runs-on: ${{ fromJSON('{"ubuntu":"ubuntu-24.04", "windows":"windows-2022"}')[matrix.os] }}
 
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      - name: Use Node ${{ matrix.node-version }}.x
+      - name: Use Node 26
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: ${{ matrix.node-version }}.x
+          node-version: 26.x
 
       - name: Apply npm quarantine window
         shell: bash
         run: echo "npm_config_before=$(node -p 'new Date(Date.now() - 7 * 86400000).toISOString()')" >> "$GITHUB_ENV"
 
       - name: Install pnpm
-        shell: bash
-        run: npm install -g "pnpm@$(node -p "require('./package.json').packageManager.split('@')[1]")"
+        run: npm run install-pnpm
 
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
